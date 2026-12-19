@@ -1,0 +1,6 @@
+{
+  "name": "Nida",
+  "description": "End-to-end encrypted global messaging with screenshot blocking, protected voice and video calls, and Urdu RTL support.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

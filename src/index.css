@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-urdu: "Noto Nastaliq Urdu", "Noto Sans Arabic", "Plus Jakarta Sans", serif;
+    --font-arabic: "Noto Sans Arabic", "Plus Jakarta Sans", sans-serif;
+    --font-zh: "Noto Sans SC", "Plus Jakarta Sans", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[lang="ur"] body {
+    font-family: var(--font-urdu);
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-arabic);
+  }
+
+  html[lang="zh"] body {
+    font-family: var(--font-zh);
+  }
+
+  html[dir="rtl"] input,
+  html[dir="rtl"] textarea {
+    font-family: var(--font-sans), var(--font-arabic), var(--font-urdu);
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+/* Anti-capture / protected media helpers */
+.protected-surface {
+  -webkit-touch-callout: none;
+}
+
+.protected-media {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+.no-select-text {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Screen privacy veil during print / PDF export attempts */
+@media print {
+  #root > * {
+    display: none !important;
+  }
+
+  body::after {
+    content: "Screenshots are disabled in SecureChat.";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100vw;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #0f172a;
+    background: #f5f7fa;
+    text-align: center;
+    padding: 24px;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
+[lang="ur"] .script-leading {
+  line-height: 2;
+}
+
+[lang="ar"] .script-leading {
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
